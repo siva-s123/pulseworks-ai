@@ -14,6 +14,10 @@ router.post("/add", async(req, res) => {
     if (result) {
         let MapResult = await Map.create({ userId: userId, workspaceId: result._id, role: "Admin" });
         if (MapResult) {
+            const wrokSpaceHandler = req.app.get("workspaceHandler");
+            wrokSpaceHandler.joinRoom(userId, result._id).catch((err) => {
+                console.error("Error joining room:", err);
+            });
             res.json({ message: "Workspace created successfully", result });
         }
     }
@@ -28,6 +32,10 @@ router.post("/addUser/:workspaceId", async(req, res) => {
         const { workspaceId, userId } = { workspaceId: req.params.workspaceId, userId: result.userId };
         let MapResult = await Map.create({ userId: userId, workspaceId: workspaceId, role: "Member" });
         if (MapResult) {
+            const wrokSpaceHandler = req.app.get("workspaceHandler");
+            wrokSpaceHandler.joinRoom(userId, result._id).catch((err) => {
+                console.error("Error joining room:", err);
+            });
             res.json({ message: "User added to workspace successfully", result });
         }
     } else {

@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import axios from "axios"
 import { loginSchema } from "../schemas/auth"
+// import { socket } from '../socket';
 
 const inputClass = "mt-1 w-full rounded-md border border-slate-400 px-3 py-2 text-sm font-normal focus:border-slate-700 focus:outline-none"
 const errorClass = "mt-1 block text-xs font-normal text-red-600"

@@ -64,6 +64,8 @@ router.post("/wsTask", (req, res) => {
     workspaceId: workSpaceId,
     taskVisibility: "Public"
   }).then((result) => {
+    const workSpaceHandler = req.app.get("workspaceHandler");
+    workSpaceHandler.broadCastEvent(workSpaceId, "new_task", result);
     res.json(result)
   }).catch((err) => {
     console.log(err)
