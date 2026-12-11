@@ -26,7 +26,8 @@ const Login = () => {
   // `data` is { email, password }
   const onSubmit = async (data) => {
     try {
-      let res = await axios.post("http://localhost:3000/api/auth/login", data)
+      let apiUrl = import.meta.env.VITE_API_URL;
+      let res = await axios.post(apiUrl, data)
       // keep the token so the user stays logged in after a refresh
       localStorage.setItem("token", res.data.token)
       localStorage.setItem("user", JSON.stringify(res.data.user))

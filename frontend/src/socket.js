@@ -1,6 +1,7 @@
 import { io } from "socket.io-client"
 
-const socket = io("http://localhost:3000", {
+let socketBackend = import.meta.env.VITE_API_URL;
+const socket = io(socketBackend, {
     autoConnect : false,
     // auth: {
     //     token: localStorage.getItem("token")
