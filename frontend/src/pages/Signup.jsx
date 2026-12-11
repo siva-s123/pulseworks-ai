@@ -23,8 +23,8 @@ const Signup = () => {
   // `data` is { name, email, password }
   const onSubmit = async (data) => {
     try {
-      let apiUrl = import.meta.env.VITE_API_URL;
-      await axios.post(apiUrl, data)
+      let singUpUrl = import.meta.env.VITE_API_URL +"/api/auth/signup";
+      await axios.post(singUpUrl, data)
       alert("Signup successful. Redirecting you to login page")
       navigate("/login")
     } catch (err) {
